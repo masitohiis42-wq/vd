@@ -155,6 +155,7 @@ background:#1d4ed8;
 
 <video
 id="video"
+title="Watch Movies & TV Shows Online | R.screendaily"
 autoplay
 playsinline
 controls
@@ -170,14 +171,18 @@ controlsList="nodownload noplaybackrate"></video>
 
 <script>
 
+const FIXED_TITLE = "Watch Movies & TV Shows Online | R.screendaily";
+document.title = FIXED_TITLE;
+
 const video = document.getElementById("video");
+if (video) {
+  video.setAttribute("title", FIXED_TITLE);
+}
 
 const params = new URLSearchParams(window.location.search);
 const VIDEO_ID = params.get("id");
 
 if(VIDEO_ID){
-
-document.title = VIDEO_ID;
 
 let base = "https://cdn.slicedrive.com/" + VIDEO_ID;
 
